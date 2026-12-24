@@ -1,5 +1,5 @@
-# Runs the tests and builds the .deb (./build-deb.sh) on every push to main and
-# every PR, including Dependabot's. Nothing is published from here; see release.yml.
+# Runs the tests, builds the .deb (./build-deb.sh) and packs the snap on every
+# push to main and every PR, including Dependabot's. Nothing is published from here; see release.yml.
 #
 # Built inside the latest Ubuntu (ubuntu:latest): the .deb's library minimums
 # come from the build system (dpkg-shlibdeps), so they track the newest release.
@@ -64,3 +64,58 @@ jobs:
           path: notas_*_amd64.deb
           if-no-files-found: error
           retention-days: 14
+
+  # Unlike the .deb, the snap is compiled from source by snapcraft: it needs
+  # snap/local/snap-instance-lock.patch, so it can't be repacked from the .deb.
+  # This also catches a source change that stops that patch applying.
+  snap:
+    name: Package snap
+    # Packed inside a clean Ubuntu 26.04 LXD container (snapcraft's managed
+    # mode). A VM runner is needed for snapd/LXD (not a container).
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Match the snap version to Cargo.toml
+        run: python3 .github/ci/set-version.py
+
+      - name: Set up LXD
+        run: |
+          sudo snap install lxd 2>/dev/null || sudo snap refresh lxd
+          sudo lxd waitready
+          sudo lxd init --auto
+          sudo usermod -a -G lxd "$USER"
+          # Docker on the runner sets the FORWARD policy to DROP, which cuts
+          # LXD containers off from the network (apt, snap store, crates.io).
+          sudo iptables -P FORWARD ACCEPT
+          sudo ip6tables -P FORWARD ACCEPT || true
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic --channel=9.x/stable
+
+      # sg: this step's shell predates the lxd group membership above.
+      - name: Pack snap
+        run: |
+          sg lxd -c 'snapcraft pack --use-lxd --verbosity=brief'
+          shopt -s nullglob
+          snaps=(notas_*_amd64.snap)
+          [[ ${#snaps[@]} -eq 1 ]] || { echo "::error::Expected one .snap, found: ${snaps[*]}"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: snap
+          path: notas_*_amd64.snap
+          if-no-files-found: error
+          retention-days: 14
+
+      # On failure, keep snapcraft's full log (the step output only shows the
+      # last error line).
+      - name: Upload snapcraft logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapcraft-logs
+          path: ~/.local/state/snapcraft/log/
+          if-no-files-found: ignore
+          retention-days: 7

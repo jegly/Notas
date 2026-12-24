@@ -49,13 +49,13 @@
 sudo snap install notas
 ```
 
-`notas_3.2.1_amd64.snap` sha256: `cb5f2797cf17bddc2cf1422e964141ba3949a3740e080345942f080ff4b316ec`
-
 ### Debian package
 
 ```bash
 sudo dpkg -i notas_3.2.3_amd64.deb 
 ```
+
+### Checksums
 
 <!-- release-checksums:start -->
 | File | SHA-256 |

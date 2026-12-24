@@ -1,7 +1,7 @@
 name: notas
 title: Notas
 base: core26
-version: '3.2.1'
+version: '3.2.3'
 summary: Minimalist encrypted notes — offline, no ads, no tracking
 description: |
   **Notas** is a minimalist, secure note-taking app for Linux, built with Rust
@@ -28,8 +28,9 @@ confinement: strict
 platforms:
   amd64:
 
-# Built on the host in destructive mode, which needs base == host release
-# (26.04). snapcraft's gnome extension doesn't support core26 yet, so the GTK
+# Built in CI in a clean LXD container (.github/workflows/build.yml and
+# release.yml), which also keeps the version above in step with Cargo.toml.
+# snapcraft's gnome extension doesn't support core26 yet, so the GTK
 # stack is staged below and wired up by snap/local/notas-launch.
 
 apps:
@@ -57,6 +58,7 @@ parts:
       - libgtk-4-dev
       - libadwaita-1-dev
       - pkg-config
+      - patch
     stage-packages:
       - libgtk-4-1
       - libadwaita-1-0
