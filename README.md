@@ -52,7 +52,7 @@ sudo snap install notas
 ### Debian package
 
 ```bash
-sudo dpkg -i notas_3.2.3_amd64.deb 
+sudo dpkg -i notas_3.2.4_amd64.deb 
 ```
 
 ### Checksums
@@ -60,15 +60,16 @@ sudo dpkg -i notas_3.2.3_amd64.deb
 <!-- release-checksums:start -->
 | File | SHA-256 |
 |---|---|
-| `notas_3.2.3_amd64.deb` | *sha256:ca2d71a505880de4fa86ab877ea5d5f7956e28cf8bb4fe8731545236f5fe2f76* |
+| `notas_3.2.4_amd64.deb` | *sha256:853009e17fa4715f00114c10f4f7e24af4b230e66df9bacdfeeb49c36e764144* |
+| `notas_3.2.4_amd64.snap` | *sha256:3b86eda7ab2020206f2061b2d7ef23248b2e2e043bc3c504eb79a199bfa1ae86* |
 
 Verify a download:
 
 ```bash
-sha256sum notas_3.2.3_amd64.deb
+sha256sum notas_3.2.4_amd64.deb notas_3.2.4_amd64.snap
 ```
 
-The [build attestation](https://github.com/jegly/Notas/attestations) shows it was built by this repository's release workflow (with the GitHub CLI: `gh attestation verify notas_3.2.3_amd64.deb --repo jegly/Notas`).
+The [build attestation](https://github.com/jegly/Notas/attestations) shows they were built by this repository's release workflow (with the GitHub CLI: `gh attestation verify <file> --repo jegly/Notas`).
 <!-- release-checksums:end -->
 
 ```

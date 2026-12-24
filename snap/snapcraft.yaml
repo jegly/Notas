@@ -1,7 +1,7 @@
 name: notas
 title: Notas
 base: core26
-version: '3.2.3'
+version: '3.2.4'
 summary: Minimalist encrypted notes — offline, no ads, no tracking
 description: |
   **Notas** is a minimalist, secure note-taking app for Linux, built with Rust
