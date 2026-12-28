@@ -45,7 +45,7 @@ async-channel = "2.3"
 # this process. Runs its own thread + executor, independent of the tokio runtime
 # above. The "blocking" feature gives a non-async spawn so the GTK main thread
 # never awaits it.
-ksni = { version = "0.3", features = ["blocking"] }
+ksni = { version = "0.4", features = ["blocking"] }
 # Serialization
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
